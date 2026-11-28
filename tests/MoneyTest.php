@@ -6,6 +6,7 @@ namespace MiniPay\Tests;
 use PHPUnit\Framework\TestCase;
 use MiniPay\Money;
 use MiniPay\Exceptions\ValorNegativoException;
+use MiniPay\Exceptions\MiniPayException;
 use TypeError;
 
 final class MoneyTest extends TestCase {
@@ -100,5 +101,10 @@ final class MoneyTest extends TestCase {
     public function test_somar_valores_lista_nao_money(): void {
         $this->expectException(TypeError::class);
         Money::somarValores([100, 250, 50]);
+    }
+
+    public function test_valor_negativo_familia(): void {
+        $this->expectException(MiniPayException::class);
+        new Money(-5);
     }
 }
